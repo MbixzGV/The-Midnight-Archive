@@ -1,0 +1,55 @@
+// prisma/schema.prisma
+// Fase 2 — activar cuando se migre de JSON files a PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  hash      String
+  migrated  Boolean  @default(false)   // false = hash legacy SHA-256
+  color     String   @default("#5b8cff")
+  role      Role     @default(MEMBER)
+  avatar    String?
+  avatarPos Json     @default("{\"x\":50,\"y\":50}")
+  banner    String?
+  bannerPos Json     @default("{\"x\":50,\"y\":50}")
+  bio       String   @default("")
+  tag       String?
+  tagColor  String?
+  banned    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  messages  Message[]
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  from      String
+  to        String?
+  text      String   @default("")
+  image     String?
+  sticker   String?
+  audio     String?
+  type      MsgType
+  room      String?
+  dmKey     String?             // "[a::b]" sorted join — igual que server.js
+  reactions Json     @default("{}")
+  pinned    Boolean  @default(false)
+  ts        BigInt
+  createdAt DateTime @default(now())
+
+  @@index([type, room])
+  @@index([dmKey])
+  @@index([ts])
+}
+
+enum Role    { ADMIN MODERADOR VIP MEMBER }
+enum MsgType { GLOBAL ROOM DM }

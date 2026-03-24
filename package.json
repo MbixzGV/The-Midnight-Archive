@@ -1,0 +1,16 @@
+{
+  "name": "midnight-archive-v4",
+  "private": true,
+  "workspaces": ["apps/web", "apps/server", "packages/*"],
+  "scripts": {
+    "dev":     "turbo run dev",
+    "build":   "turbo run build",
+    "start":   "turbo run start",
+    "lint":    "turbo run lint",
+    "migrate": "cd apps/server && npx ts-node scripts/migrate-json-to-pg.ts"
+  },
+  "devDependencies": {
+    "turbo": "^1.13.0",
+    "typescript": "^5.3.3"
+  }
+}

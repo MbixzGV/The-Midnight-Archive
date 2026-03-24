@@ -1,0 +1,83 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Animations — The Midnight Archive
+   ──────────────────────────────────────────────────────────────────────── */
+
+/* ── Speaking ring pulse ────────────────────────────────────────────────── */
+@keyframes speaking-pulse {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(var(--accent-rgb), 0.55); }
+  50%       { box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0);    }
+}
+
+.speaking-ring {
+  animation: speaking-pulse 1.4s ease-in-out infinite;
+}
+
+/* ── Shimmer sweep ──────────────────────────────────────────────────────── */
+@keyframes shimmer-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%);  }
+}
+
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.06) 50%,
+    transparent 100%
+  );
+  animation: shimmer-sweep 2.5s ease-in-out infinite;
+}
+
+/* ── Fade in up ─────────────────────────────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Scale in ───────────────────────────────────────────────────────────── */
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+.scale-in {
+  animation: scale-in 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Gradient text ──────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(263 70% 66%) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Glass shimmer line (top edge glow) ─────────────────────────────────── */
+.glass-shimmer-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.30), transparent);
+  pointer-events: none;
+}
+
+/* ── Reduced motion overrides ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .speaking-ring,
+  .shimmer-sweep::after,
+  .fade-in-up,
+  .scale-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,76 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Glassmorphism 2.0 — The Midnight Archive
+   ──────────────────────────────────────────────────────────────────────── */
+
+/* ── Base glass layers ──────────────────────────────────────────────────── */
+.glass-sm {
+  background:       hsl(var(--glass-bg));
+  backdrop-filter:  var(--glass-backdrop-sm);
+  -webkit-backdrop-filter: var(--glass-backdrop-sm);
+  border:           1px solid hsl(var(--glass-border));
+}
+
+.glass-md {
+  background:       hsl(var(--glass-bg));
+  backdrop-filter:  var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border:           1px solid hsl(var(--glass-border));
+  box-shadow:       0 20px 60px rgba(0,0,0,0.22),
+                    inset 0 1px 0 rgba(255,255,255,0.09);
+}
+
+.glass-lg {
+  background:       hsl(0 0% 0% / 0.18);
+  backdrop-filter:  var(--glass-backdrop-lg);
+  -webkit-backdrop-filter: var(--glass-backdrop-lg);
+  border:           1px solid hsl(var(--glass-border-strong));
+  box-shadow:       0 28px 72px rgba(0,0,0,0.68),
+                    inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+/* ── Hover states ───────────────────────────────────────────────────────── */
+.glass-hover-lift {
+  transition: transform 0.2s var(--ease-out-expo),
+              box-shadow 0.2s var(--ease-out-expo);
+}
+.glass-hover-lift:hover {
+  transform:  translateY(-2px);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.72);
+}
+
+.glass-hover-glow:hover {
+  border-color: hsl(var(--accent) / 0.4);
+  box-shadow:   0 0 30px hsl(var(--accent) / 0.15);
+}
+
+/* ── Accent-tinted borders ──────────────────────────────────────────────── */
+.glass-accent-border {
+  border-color: hsl(var(--accent) / 0.3);
+}
+
+/* ── Inner glow ─────────────────────────────────────────────────────────── */
+.glass-inner-glow::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  border-radius: 0 0 1rem 1rem;
+  background: linear-gradient(to top, hsl(var(--accent) / 0.04), transparent);
+  pointer-events: none;
+}
+
+/* ── Frosted panel ──────────────────────────────────────────────────────── */
+.glass-panel {
+  background:       rgba(0,0,0,0.30);
+  backdrop-filter:  blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-right:     1px solid hsl(var(--glass-border));
+}
+
+/* ── Scrollbar inside glass surfaces ────────────────────────────────────── */
+.glass-scroll::-webkit-scrollbar       { width: 3px; }
+.glass-scroll::-webkit-scrollbar-track { background: transparent; }
+.glass-scroll::-webkit-scrollbar-thumb {
+  background:    hsl(var(--accent) / 0.25);
+  border-radius: 2px;
+}
